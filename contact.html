@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="viewport-fit=cover,width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="stylesheet" href="contact.css"> 
+<meta name="description" content="">
+<title>📚 English Step by Step</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+<br><br><br>
+
+
+<section class="page-section" id="contact" style="height: 600px; padding-bottom: 550px;">
+    <div class="container">
+
+        <div class="text-center">
+            <h2 class="section-heading text-uppercase">ارتباط با ما</h2>
+            <h3 class="section-subheading text-muted">
+                برای سوالات یا پشتیبانی با ما در تماس باشید
+            </h3>
+        </div>
+
+        <br>
+
+        <form id="contactForm" method="post" action="contact.php">
+
+            <div class="row align-items-stretch mb-5">
+
+               
+                <div class="col-md-6">
+
+                    <div class="form-group">
+                        <input class="form-control"
+                               id="name"
+                               name="name"
+                               type="text"
+                               placeholder="نام شما *" />
+                    </div>
+
+                    <br>
+
+                    <div class="form-group">
+                        <input class="form-control"
+                               id="email"
+                               name="email"
+                               type="email"
+                               placeholder="ایمیل شما (اختیاری)" />
+                    </div>
+
+                    <br>
+
+                    <div class="form-group mb-md-0">
+                        <input class="form-control"
+                               id="phone"
+                               name="phone"
+                               type="tel"
+                               placeholder="شماره تماس *" />
+                    </div>
+
+                </div>
+
+                <br><br>
+
+              
+                <div class="col-md-6">
+
+                    <div class="form-group form-group-textarea mb-md-0">
+                        <textarea class="form-control"
+                                  id="message"
+                                  name="message"
+                                  placeholder="پیام شما *"></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="text-center">
+                <button class="btn btn-primary btn-xl text-uppercase"
+                        style="width: 100px;"
+                        type="submit">
+                    ارسال پیام
+                </button>
+            </div>
+
+        </form>
+
+       
+        <div class="social-contact text-center mt-4">
+            <a href="https://t.me/English_Steps_Learning"
+               target="_blank"
+               class="social-icon telegram">
+                <i class="fab fa-telegram-plane"></i>
+            </a>
+        </div>
+
+        
+        <div class="return">
+            <a style="color: azure;" href="index.html">بازگشت</a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  
+    let phonePattern = /^09\d{9}$/;
+
+   
+    if(name === "" || phone === "" || message === ""){
+        Swal.fire({
+            icon: 'error',
+            title: 'خطا ❌',
+            text: 'لطفاً نام، شماره و پیام را پر کنید'
+        });
+        return;
+    }
+
+   
+    if(email !== "" && !emailPattern.test(email)){
+        Swal.fire({
+            icon: 'warning',
+            title: 'ایمیل نامعتبر ⚠️',
+            text: 'اگر ایمیل وارد می‌کنید باید صحیح باشد (example@gmail.com)'
+        });
+        return;
+    }
+
+   
+    if(!phonePattern.test(phone)){
+        Swal.fire({
+            icon: 'warning',
+            title: 'شماره نامعتبر 📱',
+            text: 'شماره باید 11 رقم باشد و با 09 شروع شود'
+        });
+        return;
+    }
+
+
+    Swal.fire({
+        position: 'top',
+        icon: 'success',
+        title: 'پیام شما با موفقیت ثبت شد 🎉',
+        showConfirmButton: false,
+        timer: 2000,
+        toast: true
+    });
+
+    this.submit();
+});
+</script>
+
+</body>
+</html>
